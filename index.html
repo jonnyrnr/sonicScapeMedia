@@ -1,42 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sonic Scape Media</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SonicScape Media · AV, IT & Music-Tech · Phoenix, AZ</title>
+  <meta name="description" content="SonicScape Media: audiovisual & lighting labor, IT support, PC builds and music-tech development in the Phoenix metro.">
+  <meta property="og:title" content="SonicScape Media">
+  <meta property="og:description" content="AV, IT & music-tech solutions · Phoenix, AZ">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Sonic Scape Media</h1>
-        <p>Innovative AV, IT, & Music Tech Solutions</p>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#eeg-music-app">EEG Music App</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-    <section id="services">
-        <h2>Our Services</h2>
-        <ul>
-            <li>Audiovisual & Lighting Freelance Labor</li>
-            <li>IT Technical Support</li>
-            <li>PC Build Services</li>
-        </ul>
-    </section>
-    <section id="eeg-music-app">
-        <h2>EEG Brainwave-to-MIDI Music App</h2>
-        <p>Coming soon: A revolutionary app that converts brainwaves into MIDI signals for music creation.</p>
-    </section>
-    <section id="contact">
-        <h2>Contact Us</h2>
-        <p>Email: contact@sonicscapemedia.com</p>
-    </section>
-    <footer>
-        <p>&copy; 2025 Sonic Scape Media</p>
-    </footer>
-    <script src="script.js"></script>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <nav class="nav">
+    <a class="brand" href="#top"><span class="mark">◉</span> SonicScape<span class="dim">Media</span></a>
+    <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact" class="cta">Contact</a></div>
+  </nav>
+
+  <header id="top" class="hero">
+    <p class="kicker">Phoenix, AZ · AV · IT · Music-tech</p>
+    <h1>Signal flow,<br><span class="grad">done right.</span></h1>
+    <p class="lead">Audiovisual & lighting crew work, on-site IT support, custom PC builds, and software that makes sound from data.</p>
+    <div class="row">
+      <a class="btn" href="#contact">Book a tech</a>
+      <a class="btn ghost" href="#work">See the projects →</a>
+    </div>
+    <ul class="stats">
+      <li><b>Live</b><span>events, stage &amp; backline crew</span></li>
+      <li><b>Field</b><span>TV, AV & smart-home installs</span></li>
+      <li><b>Code</b><span>web audio · MIDI · JUCE</span></li>
+    </ul>
+  </header>
+
+  <section id="services" class="section">
+    <h2><span class="num">01</span> Services</h2>
+    <div class="cards">
+      <article class="card"><div class="ico">🎛️</div><h3>AV & lighting labor</h3><p>Load-in/out, stage and backline, audio and video setup, lighting rigs, troubleshooting live signal chains.</p></article>
+      <article class="card"><div class="ico">🛠️</div><h3>IT & field tech support</h3><p>Diagnose and repair TVs, displays and networks; smart-home and AV installs; help-desk style support.</p></article>
+      <article class="card"><div class="ico">🖥️</div><h3>PC builds</h3><p>Spec, build and tune workstations for streaming, music production and gaming, with clean cable management.</p></article>
+      <article class="card"><div class="ico">🎹</div><h3>Music-tech development</h3><p>Browser DAWs, MIDI tools and audio plugins: biometric-to-MIDI, AI composition, JUCE sampler workstations.</p></article>
+    </div>
+  </section>
+
+  <section id="work" class="section">
+    <h2><span class="num">02</span> Selected work <small>live demos, open source</small></h2>
+    <div class="work">
+      <a class="proj" href="https://jonnyrnr.github.io/Omni/"><span class="tag">AV ops</span><h3>Synergy Sphere</h3><p>AV gear rental: catalogue, bookings, inventory and maintenance log.</p></a>
+      <a class="proj" href="https://jonnyrnr.github.io/TiLTNin/"><span class="tag">Full-stack</span><h3>TiLTN Tow Tracker</h3><p>Live tow-truck map, ETA and QR dispatch for a Phoenix towing company.</p></a>
+      <a class="proj" href="https://jonnyrnr.github.io/BioSyncMidi/"><span class="tag">Audio · MIDI</span><h3>BioSync MIDI</h3><p>Biometrics → Web Audio music → real downloadable .mid files.</p></a>
+      <a class="proj" href="https://jonnyrnr.github.io/LivePrompt-G/"><span class="tag">AI · DAW</span><h3>LiveFlow AI DAW</h3><p>Session-view DAW where Gemini composes the loops.</p></a>
+      <a class="proj" href="https://github.com/jonnyrnr/Swampkore"><span class="tag">C++ · JUCE</span><h3>KORE SWAMP</h3><p>10-track AUv3 sampler / wavetable workstation with MPC swing.</p></a>
+      <a class="proj" href="https://github.com/jonnyrnr"><span class="tag">More</span><h3>All projects →</h3><p>Everything else on GitHub @jonnyrnr.</p></a>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <h2><span class="num">03</span> Let's work</h2>
+    <p class="lead">Events, installs, a rig that needs fixing, or a music-tech idea. Send the details and a date.</p>
+    <div class="row">
+      <a class="btn" href="mailto:contact@sonicscapemedia.com?subject=SonicScape%20Media%20inquiry">contact@sonicscapemedia.com</a>
+      <a class="btn ghost" href="https://github.com/jonnyrnr">GitHub @jonnyrnr</a>
+    </div>
+  </section>
+
+  <footer class="foot">© <span id="y"></span> SonicScape Media · Jonathan Wiese · Phoenix, AZ</footer>
+  <script src="script.js"></script>
 </body>
 </html>
