@@ -1,31 +1,34 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-}
-header {
-    background: #222;
-    color: white;
-    padding: 20px;
-}
-nav ul {
-    list-style: none;
-    padding: 0;
-}
-nav ul li {
-    display: inline;
-    margin: 0 15px;
-}
-nav ul li a {
-    text-decoration: none;
-    color: #007BFF;
-}
-section {
-    padding: 20px;
-}
-footer {
-    background: #222;
-    color: white;
-    padding: 10px;
-}
+:root{--bg:#06070b;--panel:#0e1018;--line:#1c2030;--text:#eef0f6;--muted:#8d94a8;--a:#7c5cff;--b:#22d3ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+#wave{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(20px,5vw,64px);background:rgba(6,7,11,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{text-decoration:none;font-weight:800;letter-spacing:-.3px;font-size:18px}.dim{color:var(--muted);font-weight:500;margin-left:4px}
+.mark{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:22px;align-items:center}.links a{text-decoration:none;color:var(--muted);font-weight:500}.links a:hover{color:var(--text)}
+.links .cta{color:var(--text);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.hero{padding:clamp(70px,12vw,150px) clamp(20px,5vw,64px) 60px;max-width:1150px}
+.kicker{font:500 13px "JetBrains Mono",monospace;letter-spacing:3px;text-transform:uppercase;color:var(--b);margin:0 0 18px}
+h1{font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-3px;margin:0 0 24px;font-weight:800}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,21px);color:#c4c9d6;max-width:640px;margin:0 0 30px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));color:#07080c}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{border-color:#3a4160}
+.stats{list-style:none;padding:0;margin:56px 0 0;display:flex;gap:40px;flex-wrap:wrap}
+.stats b{display:block;font-size:22px}.stats span{color:var(--muted);font-size:14px}
+.section{padding:70px clamp(20px,5vw,64px);max-width:1250px}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1px;margin:0 0 30px}h2 small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:10px}
+.num{font:500 14px "JetBrains Mono",monospace;color:var(--a);vertical-align:middle;margin-right:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card,.proj{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover,.proj:hover{transform:translateY(-3px);border-color:#34395a}
+.ico{font-size:28px;margin-bottom:10px}.card h3,.proj h3{margin:0 0 8px;font-size:19px}.card p,.proj p{margin:0;color:var(--muted);font-size:15px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.proj{text-decoration:none;display:block;position:relative}
+.proj::after{content:"↗";position:absolute;right:20px;top:20px;color:var(--muted)}
+.tag{display:inline-block;font:500 11px "JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--b);border:1px solid rgba(34,211,238,.3);border-radius:999px;padding:3px 9px;margin-bottom:14px}
+.contact{padding-bottom:100px}
+.foot{padding:30px clamp(20px,5vw,64px);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:640px){.links a:not(.cta){display:none}}
