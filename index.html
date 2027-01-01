@@ -1,70 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SonicScape Media · AV, IT & Music-Tech · Phoenix, AZ</title>
-  <meta name="description" content="SonicScape Media: audiovisual & lighting labor, IT support, PC builds and music-tech development in the Phoenix metro.">
-  <meta property="og:title" content="SonicScape Media">
-  <meta property="og:description" content="AV, IT & music-tech solutions · Phoenix, AZ">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <canvas id="wave" aria-hidden="true"></canvas>
-  <nav class="nav">
-    <a class="brand" href="#top"><span class="mark">◉</span> SonicScape<span class="dim">Media</span></a>
-    <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact" class="cta">Contact</a></div>
-  </nav>
-
-  <header id="top" class="hero">
-    <p class="kicker">Phoenix, AZ · AV · IT · Music-tech</p>
-    <h1>Signal flow,<br><span class="grad">done right.</span></h1>
-    <p class="lead">Audiovisual & lighting crew work, on-site IT support, custom PC builds, and software that makes sound from data.</p>
-    <div class="row">
-      <a class="btn" href="#contact">Book a tech</a>
-      <a class="btn ghost" href="#work">See the projects →</a>
-    </div>
-    <ul class="stats">
-      <li><b>Live</b><span>events, stage &amp; backline crew</span></li>
-      <li><b>Field</b><span>TV, AV & smart-home installs</span></li>
-      <li><b>Code</b><span>web audio · MIDI · JUCE</span></li>
-    </ul>
-  </header>
-
-  <section id="services" class="section">
-    <h2><span class="num">01</span> Services</h2>
-    <div class="cards">
-      <article class="card"><div class="ico">🎛️</div><h3>AV & lighting labor</h3><p>Load-in/out, stage and backline, audio and video setup, lighting rigs, troubleshooting live signal chains.</p></article>
-      <article class="card"><div class="ico">🛠️</div><h3>IT & field tech support</h3><p>Diagnose and repair TVs, displays and networks; smart-home and AV installs; help-desk style support.</p></article>
-      <article class="card"><div class="ico">🖥️</div><h3>PC builds</h3><p>Spec, build and tune workstations for streaming, music production and gaming, with clean cable management.</p></article>
-      <article class="card"><div class="ico">🎹</div><h3>Music-tech development</h3><p>Browser DAWs, MIDI tools and audio plugins: biometric-to-MIDI, AI composition, JUCE sampler workstations.</p></article>
-    </div>
-  </section>
-
-  <section id="work" class="section">
-    <h2><span class="num">02</span> Selected work <small>live demos, open source</small></h2>
-    <div class="work">
-      <a class="proj" href="https://jonnyrnr.github.io/Omni/"><span class="tag">AV ops</span><h3>Synergy Sphere</h3><p>AV gear rental: catalogue, bookings, inventory and maintenance log.</p></a>
-      <a class="proj" href="https://jonnyrnr.github.io/TiLTNin/"><span class="tag">Full-stack</span><h3>TiLTN Tow Tracker</h3><p>Live tow-truck map, ETA and QR dispatch for a Phoenix towing company.</p></a>
-      <a class="proj" href="https://jonnyrnr.github.io/BioSyncMidi/"><span class="tag">Audio · MIDI</span><h3>BioSync MIDI</h3><p>Biometrics → Web Audio music → real downloadable .mid files.</p></a>
-      <a class="proj" href="https://jonnyrnr.github.io/LivePrompt-G/"><span class="tag">AI · DAW</span><h3>LiveFlow AI DAW</h3><p>Session-view DAW where Gemini composes the loops.</p></a>
-      <a class="proj" href="https://github.com/jonnyrnr/Swampkore"><span class="tag">C++ · JUCE</span><h3>KORE SWAMP</h3><p>10-track AUv3 sampler / wavetable workstation with MPC swing.</p></a>
-      <a class="proj" href="https://github.com/jonnyrnr"><span class="tag">More</span><h3>All projects →</h3><p>Everything else on GitHub @jonnyrnr.</p></a>
-    </div>
-  </section>
-
-  <section id="contact" class="section contact">
-    <h2><span class="num">03</span> Let's work</h2>
-    <p class="lead">Events, installs, a rig that needs fixing, or a music-tech idea. Send the details and a date.</p>
-    <div class="row">
-      <a class="btn" href="mailto:contact@sonicscapemedia.com?subject=SonicScape%20Media%20inquiry">contact@sonicscapemedia.com</a>
-      <a class="btn ghost" href="https://github.com/jonnyrnr">GitHub @jonnyrnr</a>
-    </div>
-  </section>
-
-  <footer class="foot">© <span id="y"></span> SonicScape Media · Jonathan Wiese · Phoenix, AZ</footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonicscape Studio</title>
+<style>body{background:#101722;color:#e5edf5;font:16px system-ui;max-width:850px;margin:auto;padding:20px}button{background:#284b70;color:white;border:0;border-radius:8px;padding:12px;margin:4px;cursor:pointer}video{width:100%;background:#000}small{color:#9fb2c5}h1{font-size:25px}#status{padding:12px;background:#1d2a39;border-radius:8px}</style>
+<h1>Sonicscape Production Studio</h1>
+<small>FREEDOM IS A GLITCH · Procedural animatic · v1</small>
+<p id="status">Connecting…</p>
+<button onclick="render('preview')">Render 30s preview</button>
+<button onclick="render('master')">Render 90s animatic</button>
+<video id="video" controls playsinline></video>
+<p><button onclick="load('preview')">Open preview</button><button onclick="load('master')">Open master</button></p>
+<small>Procedural motion studies. Scratch narration is included when eSpeak is installed; no music or sound effects yet.</small>
+<script>let last='';async function poll(){try{let s=await(await fetch('/status')).json();document.querySelector('#status').textContent=s.state+' · '+s.scene+'/5 · '+s.message;if(s.state==='done'&&last!==s.message){last=s.message;document.querySelector('#video').src='/'+s.message+'?v='+Date.now()}}catch(e){document.querySelector('#status').textContent='Studio offline'}}async function render(k){last='';let r=await fetch('/render/'+k,{method:'POST'});if(!r.ok)alert('Render busy or unavailable');poll()}function load(k){document.querySelector('#video').src='/'+k+'.mp4?v='+Date.now()}setInterval(poll,2000);poll();</script>
