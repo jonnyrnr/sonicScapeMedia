@@ -1,46 +1,18 @@
-<div align="center">
-<img src="docs/banner.svg" alt="SonicScape Media" width="100%">
+# Sonicscape Studio v1
+Local procedural animatic for Freedom Is a Glitch. Original screenplay: jonnyrnr, CC BY 4.0 (see original PDF). This is a motion-blocking prototype, not photorealistic footage. Scratch speech is synthetic eSpeak, not final casting. No music, effects, or character likeness assets included.
 
-<a href="https://jonnyrnr.github.io/sonicScapeMedia/"><img alt="demo live" src="https://img.shields.io/badge/demo-live-7c5cff?style=for-the-badge&logo=githubpages&logoColor=fff"></a>
-<a href="https://github.com/jonnyrnr/sonicScapeMedia/actions"><img alt="deploy" src="https://img.shields.io/github/actions/workflow/status/jonnyrnr/sonicScapeMedia/pages.yml?style=for-the-badge&label=build"></a>
-<a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge"></a>
+## Kali / Debian
+Install: `sudo apt update && sudo apt install -y python3 python3-pil ffmpeg espeak`
 
-<img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=fff">
-<img alt="CSS3" src="https://img.shields.io/badge/CSS3-663399?style=flat-square&logo=css&logoColor=fff">
-<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000">
+Run: `cd sonicscape && python3 studio.py --test && python3 studio.py --serve`
 
-### The website for Jonny Wiese's freelance AV, IT and music-tech business in Phoenix, AZ.
+Open http://127.0.0.1:8877 on the same machine. Render preview (30s) or master animatic (90s). Both 640x360, 10 fps. Files appear in renders/. CLI: `python3 studio.py --render preview` or `python3 studio.py --render master`.
 
-**[▶ Open the live app](https://jonnyrnr.github.io/sonicScapeMedia/)** · the site itself
+## Phone access via SSH
+From Termux with SSH access to Kali: `ssh -N -L 8877:127.0.0.1:8877 USER@KALI_HOST` (replace with your actual SSH login and host). Keep the studio running on Kali, then open http://127.0.0.1:8877 in the phone browser. Server binds loopback only; do not expose it to the public internet.
 
-</div>
+## Verification
+`python3 studio.py --test` checks scene frame generation and FFmpeg presence. After rendering: `ffprobe -v error -show_entries stream=codec_name,codec_type -of compact renders/preview.mp4`. Expect H.264 video and, if eSpeak is installed, AAC audio. Browser playback requires a user gesture on some devices. Scratch speech is aligned to scene starts; if speech exceeds scene duration the render fails rather than truncating it. Install espeak-ng or espeak for audio.
 
-<p align="center"><img src="docs/demo.gif" alt="SonicScape Media demo" width="820"></p>
-
-## ✨ Features
-
-- Dark, fast single page: hero, services, selected work, contact
-- Animated canvas waveform background (respects `prefers-reduced-motion`)
-- Project cards linking straight to live demos
-- Zero dependencies, no build step; deploys to GitHub Pages on every push
-
-## 🧠 How it works
-
-Plain `index.html` + `style.css` + `script.js`. The background is a `<canvas>` drawing layered sine waves with a violet→cyan gradient; everything else is semantic HTML and CSS grid.
-
-## 🚀 Run it
-
-```bash
-git clone https://github.com/jonnyrnr/sonicScapeMedia.git && cd sonicScapeMedia
-python3 -m http.server 8080   # or just open index.html
-```
-
-## 🗺️ Roadmap
-
-- [ ] Photo gallery of AV jobs
-- [ ] Contact form (Formspree) alongside email
-- [ ] Custom domain
-
-## 📄 License
-
-MIT © Jonathan Wiese ([@jonnyrnr](https://github.com/jonnyrnr)). See [LICENSE](LICENSE).
+## Editing
+scenes.json contains titles, colors and dialogue. studio.py contains procedural art and render logic. index.html is the dashboard. Render jobs run in the server process and are not resumed after shutdown. Render outputs are replaced atomically after success. The preview is 6 seconds per scene, master 18 seconds per scene. Longer dialogue may require changing timing. No external API, cloud service or paid model is required.
